@@ -1,0 +1,77 @@
+*Heading
+numgeo | ssc_triaxial | Drained triaxial compression to 5 % within half a day at 100 kPa lateral pressure
+** Author: Jan Machacek, jan-machacek@outlook.com
+** Units: kPa, m, days. The last constant is the reference time of one day.
+*Node
+1, 0., 0., 0.
+2, 1., 0., 0.
+3, 1., 1., 0.
+4, 0., 1., 0.
+5, 0., 0., 0.5
+6, 1., 0., 0.5
+7, 1., 1., 0.5
+8, 0., 1., 0.5
+9, 0., 0., 1.
+10, 1., 0., 1.
+11, 1., 1., 1.
+12, 0., 1., 1.
+*Element, type=C3D8, elset=SOIL
+1, 1,2,3,4,5,6,7,8
+2, 5,6,7,8,9,10,11,12
+*Elset, elset=UPPER
+2
+*Nset, nset=XMIN
+1,4,5,8,9,12
+*Nset, nset=XMAX
+2,3,6,7,10,11
+*Nset, nset=YMIN
+1,2,5,6,9,10
+*Nset, nset=YMAX
+3,4,7,8,11,12
+*Nset, nset=BASE
+1,2,3,4
+*Nset, nset=TOP
+9,10,11,12
+*Solid Section, elset=SOIL, material=ABAQUSSOFT-SOIL-CREEP
+,
+*Material, name=ABAQUSSOFT-SOIL-CREEP
+*Depvar
+9
+*User Material, constants=10
+** Final field is the temperature in CalculiX. It is not a UMAT constant.
+0.085, 0.018, 0.004, 0.2, 10., 30., 5., 0.55,
+1., 1., 0.
+*Initial Conditions, type=STRESS
+1, 1, -100., -100., -100., 0., 0., 0.
+1, 2, -100., -100., -100., 0., 0., 0.
+1, 3, -100., -100., -100., 0., 0., 0.
+1, 4, -100., -100., -100., 0., 0., 0.
+1, 5, -100., -100., -100., 0., 0., 0.
+1, 6, -100., -100., -100., 0., 0., 0.
+1, 7, -100., -100., -100., 0., 0., 0.
+1, 8, -100., -100., -100., 0., 0., 0.
+2, 1, -100., -100., -100., 0., 0., 0.
+2, 2, -100., -100., -100., 0., 0., 0.
+2, 3, -100., -100., -100., 0., 0., 0.
+2, 4, -100., -100., -100., 0., 0., 0.
+2, 5, -100., -100., -100., 0., 0., 0.
+2, 6, -100., -100., -100., 0., 0., 0.
+2, 7, -100., -100., -100., 0., 0., 0.
+2, 8, -100., -100., -100., 0., 0., 0.
+*Amplitude, name=HOLD
+0., 1., 0.5, 1.
+*Boundary
+XMIN, 1, 1
+YMIN, 2, 2
+BASE, 3, 3
+*Step, inc=1000
+*Static
+0.001, 0.5, 1.e-6, 0.001
+*Boundary
+TOP, 3, 3, -0.05
+*Dload, amplitude=HOLD
+SOIL, P4, 100.
+SOIL, P5, 100.
+*El Print, elset=SOIL, frequency=1
+S, E, SDV
+*End Step

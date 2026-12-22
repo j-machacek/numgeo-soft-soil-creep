@@ -1,0 +1,76 @@
+*Heading
+numgeo | ssc_oedometer | Oedometer: load step from 100 to 200 kPa in one day and creep for 99 days
+** Author: Jan Machacek, jan-machacek@outlook.com
+** Units: kPa, m, days. The last constant is the reference time of one day.
+*Node
+1, 0., 0., 0.
+2, 1., 0., 0.
+3, 1., 1., 0.
+4, 0., 1., 0.
+5, 0., 0., 0.5
+6, 1., 0., 0.5
+7, 1., 1., 0.5
+8, 0., 1., 0.5
+9, 0., 0., 1.
+10, 1., 0., 1.
+11, 1., 1., 1.
+12, 0., 1., 1.
+*Element, type=C3D8, elset=SOIL
+1, 1,2,3,4,5,6,7,8
+2, 5,6,7,8,9,10,11,12
+*Elset, elset=UPPER
+2
+*Nset, nset=XMIN
+1,4,5,8,9,12
+*Nset, nset=XMAX
+2,3,6,7,10,11
+*Nset, nset=YMIN
+1,2,5,6,9,10
+*Nset, nset=YMAX
+3,4,7,8,11,12
+*Nset, nset=BASE
+1,2,3,4
+*Nset, nset=TOP
+9,10,11,12
+*Solid Section, elset=SOIL, material=SOFT-SOIL-CREEP
+,
+*Material, name=SOFT-SOIL-CREEP
+*Depvar
+9
+*User Material, constants=10, unsymm
+0.05, 0.01, 0.002, 0.15, 1., 25., 0., 0.,
+1., 1.
+*Initial Conditions, type=STRESS
+SOIL, -57.7381738259, -57.7381738259, -100., 0., 0., 0.
+*Amplitude, name=LOAD
+0., 100., 1., 200.
+*Amplitude, name=HOLD
+0., 200., 99., 200.
+*Boundary
+XMIN, 1, 1
+XMAX, 1, 1
+YMIN, 2, 2
+YMAX, 2, 2
+BASE, 3, 3
+*Step, name=Load, inc=1000, nlgeom=NO, unsymm=YES
+*Static
+0.0025, 1., 1.e-6, 0.0025
+*Dload, amplitude=LOAD
+UPPER, P2, 1.
+*Output, field, frequency=1
+*Element Output, elset=SOIL, position=INTEGRATION POINTS
+S, E, SDV
+*Node Output
+U, RF
+*End Step
+*Step, name=Creep, inc=1000, nlgeom=NO, unsymm=YES
+*Static
+0.01, 99., 1.e-6, 1.
+*Dload, op=NEW, amplitude=HOLD
+UPPER, P2, 1.
+*Output, field, frequency=1
+*Element Output, elset=SOIL, position=INTEGRATION POINTS
+S, E, SDV
+*Node Output
+U, RF
+*End Step
