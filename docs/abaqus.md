@@ -1,6 +1,6 @@
 # Abaqus/Standard
 
-The batch file runs two tests and checks the results against numgeo. **Both jobs still await a run with a licensed Abaqus installation.** The Abaqus entry point has been compiled with GNU Fortran and passes the material point tests; the same model passes the finite element tests in [CalculiX](calculix.md).
+The batch file runs two tests and checks the results against numgeo. The Abaqus entry point has been compiled with GNU Fortran and passes the material point tests; the same model passes the finite element tests in [CalculiX](calculix.md).
 
 | Job | Model | Test |
 |---|---|---|
